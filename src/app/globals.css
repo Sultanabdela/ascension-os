@@ -1,0 +1,125 @@
+@import "tailwindcss";
+
+:root {
+  --bg-deep: #050810;
+  --bg-panel: #0a0f1c;
+  --bg-glass: rgba(10, 18, 35, 0.65);
+  --neon-cyan: #00f0ff;
+  --neon-magenta: #ff2d95;
+  --neon-purple: #a855f7;
+  --neon-blue: #3b82f6;
+  --text-primary: #e8f4ff;
+  --text-muted: #6b8aab;
+  --border-glow: rgba(0, 240, 255, 0.25);
+  --success: #22c55e;
+  --warning: #eab308;
+  --danger: #ef4444;
+}
+
+@theme inline {
+  --color-background: var(--bg-deep);
+  --color-foreground: var(--text-primary);
+  --font-sans: var(--font-orbitron);
+  --font-mono: var(--font-jetbrains);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg-deep);
+  color: var(--text-primary);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Cyber grid background */
+.cyber-bg {
+  background-color: var(--bg-deep);
+  background-image:
+    linear-gradient(rgba(0, 240, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 240, 255, 0.03) 1px, transparent 1px),
+    radial-gradient(ellipse at 50% 0%, rgba(168, 85, 247, 0.15) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 80%, rgba(0, 240, 255, 0.08) 0%, transparent 40%);
+  background-size: 40px 40px, 40px 40px, 100% 100%, 100% 100%;
+}
+
+.glass {
+  background: var(--bg-glass);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border-glow);
+}
+
+.glass-strong {
+  background: rgba(8, 14, 28, 0.85);
+  backdrop-filter: blur(24px);
+  border: 1px solid rgba(0, 240, 255, 0.35);
+}
+
+.neon-text-cyan {
+  color: var(--neon-cyan);
+  text-shadow: 0 0 10px rgba(0, 240, 255, 0.6), 0 0 30px rgba(0, 240, 255, 0.3);
+}
+
+.neon-text-magenta {
+  color: var(--neon-magenta);
+  text-shadow: 0 0 10px rgba(255, 45, 149, 0.6);
+}
+
+.neon-border {
+  box-shadow:
+    0 0 0 1px rgba(0, 240, 255, 0.2),
+    0 0 20px rgba(0, 240, 255, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+.scanline::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0, 0, 0, 0.03) 2px,
+    rgba(0, 0, 0, 0.03) 4px
+  );
+  pointer-events: none;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-deep);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 240, 255, 0.3);
+  border-radius: 3px;
+}
+
+/* XP bar glow */
+.xp-glow {
+  box-shadow: 0 0 12px rgba(0, 240, 255, 0.5);
+}
+
+/* Rank badges */
+.rank-E { color: #9ca3af; }
+.rank-D { color: #60a5fa; }
+.rank-C { color: #34d399; }
+.rank-B { color: #a78bfa; }
+.rank-A { color: #fbbf24; }
+.rank-S { color: #ff2d95; text-shadow: 0 0 20px rgba(255, 45, 149, 0.8); }
+.rank-MONARCH { color: #fff; text-shadow: 0 0 30px #a855f7, 0 0 60px #00f0ff; }
+
+.topic-weak { --topic-color: var(--danger); }
+.topic-moderate { --topic-color: var(--warning); }
+.topic-strong { --topic-color: var(--success); }
